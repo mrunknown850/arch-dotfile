@@ -12,6 +12,9 @@ ColumnLayout {
 
     property bool toggled: false
     spacing: 6
+
+    signal clickedLeft
+    signal clickedRight
     Rectangle {
         color: "transparent"
         radius: 3
@@ -41,6 +44,7 @@ ColumnLayout {
                     hoverEnabled: true
                     onClicked: {
                         root.toggled = !root.toggled;
+                        root.clickedLeft();
                     }
                 }
             }
@@ -99,6 +103,7 @@ ColumnLayout {
                     onClicked: {
                         blipAnimation.restart();
                         root.triggerFunction();
+                        root.clickedRight();
                     }
                 }
             }

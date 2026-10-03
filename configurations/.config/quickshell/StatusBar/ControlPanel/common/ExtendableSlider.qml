@@ -18,6 +18,8 @@ Rectangle {
     property bool hasMore: triggerMoreFunction != null
     property real value: 0.5
 
+    signal clickedLeft
+    signal clickedRight
     RowLayout {
         anchors.fill: parent
         spacing: 4
@@ -48,6 +50,7 @@ Rectangle {
                 enabled: root.triggerFunction != null
                 onClicked: {
                     root.triggerFunction();
+                    root.clickedLeft();
                 }
             }
         }
@@ -126,6 +129,7 @@ Rectangle {
                 enabled: root.hasMore
                 onClicked: {
                     root.triggerMoreFunction();
+                    root.clickedRight();
                 }
             }
         }

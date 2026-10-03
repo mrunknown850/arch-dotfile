@@ -11,6 +11,8 @@ ColumnLayout {
     property int size: 43
 
     spacing: 6
+
+    signal clicked
     Rectangle {
         id: hitbox
         color: Theme.surfaceVariant
@@ -86,6 +88,7 @@ ColumnLayout {
             onClicked: {
                 blipAnimation.restart();
                 root.triggerFunction();
+                root.clicked();
             }
         }
     }

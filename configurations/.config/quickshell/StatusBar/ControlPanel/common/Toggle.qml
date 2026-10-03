@@ -13,6 +13,8 @@ ColumnLayout {
     property int size: 43
 
     spacing: 6
+
+    signal clicked
     Rectangle {
         color: root.toggled ? Theme.primaryContainer : Theme.surfaceVariant
         radius: 3
@@ -35,6 +37,7 @@ ColumnLayout {
             hoverEnabled: true
             onClicked: {
                 root.toggled = !root.toggled;
+                root.clicked();
             }
         }
     }

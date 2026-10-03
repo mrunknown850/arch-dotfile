@@ -19,6 +19,7 @@ Rectangle {
     property real value: 0.5
 
     signal clickedLeft
+    signal clickedSlider
     signal clickedRight
     RowLayout {
         anchors.fill: parent
@@ -89,13 +90,17 @@ Rectangle {
                 onWheel: {
                     root.value = Math.max(0, Math.min(1, root.value + (wheel.angleDelta.y / 1200)));
                     wheel.accepted = true;
+                    root.clickedSlider();
                 }
                 onPressed: {
                     updateValue(mouseX);
+                    root.clickedSlider();
                 }
                 onPositionChanged: {
-                    if (pressed)
+                    if (pressed) {
                         updateValue(mouseX);
+                        root.clickedSlider();
+                    }
                 }
                 function updateValue(x) {
                     root.value = Math.max(0, Math.min(1, x / width));

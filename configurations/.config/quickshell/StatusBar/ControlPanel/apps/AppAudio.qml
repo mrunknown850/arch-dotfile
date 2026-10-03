@@ -4,8 +4,6 @@ import Quickshell.Services.Pipewire
 ExtendableSlider {
     id: root
     readonly property PwNode dev: Pipewire.defaultAudioSink
-    readonly property real volume: dev?.audio?.volume ?? 0.0
-    readonly property bool isMuted: dev?.audio?.muted ?? false
     PwObjectTracker {
         objects: [root.dev]
     }
@@ -18,16 +16,18 @@ ExtendableSlider {
         return "high";
     }
 
-    tooltip: `${Math.round(root.volume * 100)}%`
+    tooltip: `${Math.round(root.dev?.audio?.volume * 100)}%`
     iconSrc: {
-        if (isMuted)
+        if (dev?.audio?.muted)
             return "../assets/actioncenter/audio/volume-muted.svg";
-        return `../assets/actioncenter/audio/volume-${getVolumeTier(root.volume)}.svg`;
+        return `../assets/actioncenter/audio/volume-${getVolumeTier(root.dev?.audio?.volume ?? 0)}.svg`;
     }
 
-    value: volume
-    onValueChanged: dev.audio.volume = value
+    value: root.dev?.audio?.volume ?? 0
+    onClickedSlider: {
+        dev.audio.volume = value;
+    }
     triggerFunction: function () {
-        dev.audio.muted = !root.isMuted;
+        dev.audio.muted = !root.dev?.audio?.muted;
     }
 }

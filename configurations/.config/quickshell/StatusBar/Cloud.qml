@@ -1,5 +1,4 @@
 import QtQuick
-import "../API/"
 import ".."
 
 Item {
@@ -8,13 +7,10 @@ Item {
     implicitWidth: layout.implicitWidth
     implicitHeight: parent.parent.height
 
-    readonly property string status: Rclone.status
-
     MouseArea {
         id: mouseArea
         anchors.fill: parent
         hoverEnabled: true
-        onClicked: Rclone.sync()
         onContainsMouseChanged: {
             if (containsMouse)
                 tooltip.startHover();
@@ -42,12 +38,12 @@ Item {
             size: root.implicitHeight * 0.8
             iconScale: 0.7
             fillColor: Theme.colorOnSurface
-            iconSrc: `../assets/cloud/cloud-${root.status}.svg`
+            iconSrc: `../assets/cloud/cloud-idle.svg`
         }
     }
     Tooltip {
         id: tooltip
         target: root
-        text: `Cloud ${root.status}`
+        text: `Cloud`
     }
 }

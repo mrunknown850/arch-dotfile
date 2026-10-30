@@ -20,7 +20,7 @@ hl.config({
 		groupbar = {
 			font_size = 12,
 			stacked = true,
-			indicator_gap = -17,
+			indicator_gap = 0,
 			indicator_height = 21,
 		},
 	},
@@ -47,6 +47,7 @@ hl.config({
 		force_default_wallpaper = 0,
 		disable_hyprland_logo = true,
 		animate_manual_resizes = true,
+		disable_splash_rendering = true,
 		focus_on_activate = false,
 	},
 })

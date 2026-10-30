@@ -1,3 +1,2 @@
 singleton Backlight 1.0 Backlight.qml
 singleton Tailscale 1.0 Tailscale.qml
-singleton Rclone 1.0 Rclone.qml

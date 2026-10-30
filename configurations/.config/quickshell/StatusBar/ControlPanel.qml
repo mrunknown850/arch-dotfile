@@ -7,7 +7,7 @@ Item {
     id: hitbox
     width: root.implicitWidth
     height: parent.parent.height
-    property bool isOpened: false
+    property bool isOpened: true
     required property var panelWindow
     HoverHandler {
         id: hoverHandler

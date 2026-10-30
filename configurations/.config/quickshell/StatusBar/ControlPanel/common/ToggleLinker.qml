@@ -7,7 +7,6 @@ ColumnLayout {
     id: root
     required property string title
     required property string iconSrc
-    property var triggerFunction
     property int size: 43
 
     property bool toggled: false
@@ -102,7 +101,6 @@ ColumnLayout {
 
                     onClicked: {
                         blipAnimation.restart();
-                        root.triggerFunction();
                         root.clickedRight();
                     }
                 }

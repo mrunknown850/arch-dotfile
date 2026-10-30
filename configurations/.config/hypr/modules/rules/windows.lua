@@ -9,6 +9,20 @@ hl.window_rule({
 	opacity = "0.95 0.7 1.0",
 })
 
+-- Wuwatappo
+hl.window_rule({
+	name = "Wuwa Tappo",
+	match = {
+		class = "^(wuwatappo.exe)$",
+	},
+
+	float = true,
+	--pin = true,
+	no_blur = true,
+	opacity = "1 1 1",
+	decorate = true,
+})
+
 -- Chat app filter
 hl.window_rule({
 	name = "Chats",
@@ -31,7 +45,7 @@ hl.window_rule({
 hl.window_rule({
 	name = "Zoom",
 	match = { class = "zoom" },
-	workspace = 2,
+	workspace = 1,
 })
 
 -- Zoom stuffs

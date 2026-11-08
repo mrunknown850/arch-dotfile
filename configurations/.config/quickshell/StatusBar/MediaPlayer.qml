@@ -6,7 +6,8 @@ import ".."
 Item {
     id: root
 
-    readonly property MprisPlayer player: Mpris.players.values[0] ?? null
+    readonly property var players: Mpris.players.values
+    readonly property MprisPlayer player: players.find(p => p.isPlaying) ?? players[0] ?? null
 
     readonly property color contentColor: player?.isPlaying ? Theme.colorOnSurface : Theme.surfaceVariant
 

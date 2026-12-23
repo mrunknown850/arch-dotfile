@@ -10,12 +10,10 @@
 --exec-once = hyprpm reload -n
 
 hl.on("hyprland.start", function()
-	hl.exec_cmd("/home/MrUnknown850/.local/bin/switcher.sh")
-	hl.exec_cmd("batsignal -w 25 -c 15 -d 5 -f 80")
-	hl.exec_cmd("/usr/lib/polkit-kde-authentication-agent-1")
+	hl.exec_cmd("uwsm app -- batsignal -w 25 -c 15 -d 5 -f 80")
 	hl.exec_cmd("uwsm app -- fcitx5 -d")
 	hl.exec_cmd("uwsm app -- quickshell")
-	hl.exec_cmd("wl-paste --watch cliphist store")
-	hl.exec_cmd("sunsetr")
-	hl.exec_cmd("pkill xembedsniproxy || xembedsniproxy")
+	hl.exec_cmd("uwsm app -- wl-paste --watch cliphist store")
+	hl.exec_cmd("uwsm app -- sunsetr")
+	--	hl.exec_cmd("uwsm app -t service -- xembedsniproxy")
 end)

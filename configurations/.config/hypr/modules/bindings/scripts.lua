@@ -3,11 +3,10 @@
 --##
 
 -- Variables
-local emoji = "rofimoji --action clipboard"
+local emoji = "uwsm app -- rofimoji --action type"
 local volume_script = "$HOME/.config/hypr/scripts/volume.sh"
 local backlight_script = "$HOME/.config/hypr/scripts/backlight.sh"
 local clipboard = "cliphist list | rofi -dmenu | cliphist decode | wl-copy"
-local clear_cb = "cliphist wipe && notify-send 'Clipboard Cleared'"
 local terminal = "uwsm app -- kitty -d=last_reported"
 local fileManager = "uwsm app -- yazi"
 local menu = 'pkill rofi || rofi -icon-theme "Papirus" -show drun -run-command "uwsm app -- {cmd}"'
@@ -24,7 +23,6 @@ hl.bind("XF86Display", hl.dsp.exec_cmd(projection))
 
 -- Keyboard stuffs
 hl.bind(mainMod .. " + V", hl.dsp.exec_cmd(clipboard))
-hl.bind(mainMod .. " + SHIFT + V", hl.dsp.exec_cmd(clear_cb))
 hl.bind("CTRL + PERIOD", hl.dsp.exec_cmd(emoji))
 
 -- Laptop multimedia keys for volume and LCD brightness

@@ -6,7 +6,7 @@ local options = {
 	{
 		name = "Sleep",
 		icon = "system-suspend",
-		command = "systemctl suspend",
+		command = "systemctl suspend-then-hibernate",
 	},
 	{
 		name = "Shut down",

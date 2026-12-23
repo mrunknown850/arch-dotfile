@@ -8,6 +8,12 @@ hl.device({
 	accel_profile = "adaptive",
 })
 
+hl.device({
+	name = "usb-receiver-usb-receiver",
+	sensitivity = 0,
+	accel_profile = "adaptive",
+})
+
 hl.config({
 	input = {
 		kb_layout = "us",

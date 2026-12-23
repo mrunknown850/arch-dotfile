@@ -44,6 +44,7 @@ hl.config({
 
 	-- Misc
 	misc = {
+		initial_workspace_tracking = 0,
 		force_default_wallpaper = 0,
 		disable_hyprland_logo = true,
 		animate_manual_resizes = true,

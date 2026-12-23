@@ -5,9 +5,9 @@
 hl.workspace_rule({
 	workspace = "special:chat",
 	layout = "scrolling",
-	layout_opts = {
-		column_width = 1,
-	},
+	-- layout_opts = {
+	-- 	column_width = 1,
+	-- },
 })
 
 hl.workspace_rule({

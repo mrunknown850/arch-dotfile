@@ -5,6 +5,6 @@
 hl.layer_rule({
 	name = "rofi",
 	match = { namespace = "rofi" },
-	blur = true,
-	-- xray = true
+	blur_popups = true,
+	xray = false,
 })
